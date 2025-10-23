@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COBAED Plantel Lerdo - Portal Académico</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-container">
+        <h1>Portal COBAED Plantel Lerdo</h1>
+        <h3>Colegio de Bachilleres del Estado de Durango</h3>
+        <form id="login-form">
+            <label for="username">Usuario:</label>
+            <input type="text" id="username" required placeholder="Ej: maestro456 o alumno123">
+
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" required placeholder="Contraseña">
+
+            <button type="submit">Entrar</button>
+            <p id="login-message" class="error-message"></p>
+        </form>
+    </div>
+
+    <div id="app-container" class="hidden">
+        <header>
+            <img src="cobaed.jpg" alt="Logo COBAED" class="logo">
+            <h2 id="welcome-message">Bienvenido(a) al Portal COBAED Plantel Lerdo</h2>
+            <button id="logout-button">Cerrar Sesión</button>
+        </header>
+        
+        <main>
+            <nav id="sidebar">
+                <h3>Menú Académico</h3>
+                <ul id="main-menu">
+                    <li>
+                        <a href="#" class="menu-item" data-target="semestre1">Primer Semestre ▼</a>
+                        <ul class="submenu" data-submenu="semestre1">
+                            <li><a href="#" class="submenu-item" data-materia="Pensamiento Matemático I">Pensamiento Matemático I</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Lengua y Comunicación I">Lengua y Comunicación I</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Inglés I">Inglés I</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Química I">Química I</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Cultura Digital">Cultura Digital</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Taller de Lectura, Redacción I">Taller de Lectura, Redacción I</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="menu-item" data-target="semestre3">Tercer Semestre ▼</a>
+                        <ul class="submenu" data-submenu="semestre3">
+                            <li><a href="#" class="submenu-item" data-materia="Matemáticas III">Matemáticas III</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Física I">Física I</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Biología I">Biología I</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Historia de México II">Historia de México II</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Inglés III">Inglés III</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Taller LRI III">Taller de Lectura y Redacción e Investigación Documental III</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Filosofía I">Filosofía I</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="menu-item" data-target="semestre5">Quinto Semestre ▼</a>
+                        <ul class="submenu" data-submenu="semestre5">
+                            <li><a href="#" class="submenu-item" data-materia="Programación">Programación</a></li>
+                            <li><a href="#" class="submenu-item" data-materia="Sistemas de Información">Sistemas de Información</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#" class="menu-item admin-only" data-target="mantenimiento">Mantenimiento (Admin)</a></li>
+                </ul>
+            </nav>
+
+            <section id="content">
+                <div id="dynamic-content">
+                    <h3>Selecciona una Opción</h3>
+                    <p>Usa el menú lateral para acceder a las materias o la sección de Mantenimiento.</p>
+                </div>
+                
+                <div id="maintenance-panel" class="hidden">
+                    <h2>Panel de Mantenimiento y Carga de Material 🛠️</h2>
+                    <p>Aquí puedes agregar o modificar el material para los alumnos.</p>
+
+                    <div class="control-group">
+                        <label for="material-date">Fecha de Publicación:</label>
+                        <input type="date" id="material-date">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="material-subject">Materia:</label>
+                        <select id="material-subject">
+                            <option value="">-- Seleccione una Materia --</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="material-topic">Tema a tratar (para la IA):</label>
+                        <input type="text" id="material-topic" placeholder="Ej: Introducción a la Derivada">
+                    </div>
+
+                    <div class="control-group action-buttons">
+                        <button id="generate-ia-content" class="ia-button"><span class="material-icons">auto_fix_high</span> Generar Borrador con IA</button>
+                        <button id="save-material" class="save-button" disabled><span class="material-icons">save</span> Guardar Material Final</button>
+                    </div>
+
+                    <label for="material-editor">Editor de Contenido:</label>
+                    <textarea id="material-editor" placeholder="El contenido generado por la IA aparecerá aquí, y podrás modificarlo antes de guardar."></textarea>
+                    
+                    <div id="ia-output-status"></div>
+
+                    <hr>
+                    <h3>Gestión de Submenús (Simulación)</h3>
+                    <p><strong>Nota:</strong> Esta funcionalidad requiere un servidor (backend) real.</p>
+                    <button onclick="alert('Funcionalidad simulada: Abrir modal para Agregar/Modificar materias.')"><span class="material-icons">add</span> Administrar Materias</button>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

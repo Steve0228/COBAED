@@ -1,0 +1,283 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* --- Estilos de Login --- */
+#login-container {
+    max-width: 450px;
+    margin: 100px auto;
+    padding: 25px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+#login-container h1 {
+    color: #0d47a1; /* Azul COBAED */
+}
+
+#login-container h3 {
+    color: #666;
+    font-size: 1em;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+#login-form label {
+    display: block;
+    margin: 10px 0 5px;
+    text-align: left;
+    font-weight: bold;
+}
+
+#login-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#login-form button {
+    background-color: #920b22; /* Rojo institucional */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+#login-form button:hover {
+    background-color: #7a091c;
+}
+
+.error-message {
+    color: red;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* --- Estilos de la Aplicación Principal --- */
+.hidden {
+    display: none !important;
+}
+
+header {
+    background-color: #0d47a1; /* Azul principal */
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    height: 50px;
+    width: auto;
+  
+}
+
+#logout-button {
+    background-color: #d32f2f;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+#logout-button:hover {
+    background-color: #b71c1c;
+}
+
+main {
+    display: flex;
+    min-height: calc(100vh - 70px); 
+}
+
+#sidebar {
+    width: 280px;
+    background-color: #3f51b5; 
+    color: white;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#sidebar h3 {
+    text-align: center;
+    border-bottom: 1px solid #7986cb;
+    padding-bottom: 10px;
+}
+
+#main-menu {
+    list-style: none;
+    padding: 0;
+}
+
+#main-menu > li {
+    margin-bottom: 10px;
+}
+
+.menu-item {
+    display: block;
+    padding: 10px;
+    background-color: #5c6bc0;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.menu-item:hover {
+    background-color: #7986cb;
+}
+
+.submenu {
+    list-style: none;
+    padding: 0;
+    margin-top: 5px;
+    background-color: #303f9f; 
+    border-radius: 4px;
+    padding: 5px 0;
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out; 
+}
+
+.submenu.open {
+    max-height: 500px; /* Ajustado para más submenús */
+}
+
+.submenu-item {
+    display: block;
+    padding: 8px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.95em;
+}
+
+.submenu-item:hover {
+    background-color: #3f51b5;
+}
+
+/* Ítem de Mantenimiento para distinguirlo */
+.admin-only[data-target="mantenimiento"] {
+    background-color: #ff9800; /* Naranja */
+    font-weight: bold;
+}
+.admin-only[data-target="mantenimiento"]:hover {
+    background-color: #fb8c00;
+}
+
+
+#content {
+    flex-grow: 1;
+    padding: 20px;
+    background-color: white;
+}
+
+#content h3 {
+    color: #920b22;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+}
+
+/* --- Estilos del Panel de Mantenimiento --- */
+#maintenance-panel {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#maintenance-panel h2 {
+    color: #ff9800;
+    border-bottom: 2px solid #ffcc80;
+    padding-bottom: 10px;
+}
+
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+#material-date, #material-subject, #material-topic {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#material-editor {
+    width: calc(100% - 22px);
+    height: 200px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+    font-family: monospace;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.ia-button, .save-button, #maintenance-panel button[onclick] {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s;
+}
+
+.ia-button {
+    background-color: #4CAF50; /* Verde para IA */
+    flex-grow: 1;
+}
+
+.ia-button:hover {
+    background-color: #45a049;
+}
+
+.save-button {
+    background-color: #0d47a1; /* Azul para Guardar */
+    flex-grow: 1;
+}
+
+.save-button:hover:not(:disabled) {
+    background-color: #0b3c8e;
+}
+
+.save-button:disabled {
+    background-color: #9e9e9e;
+    cursor: not-allowed;
+}
+
+#ia-output-status {
+    margin-top: 10px;
+    font-style: italic;
+    color: #666;
+}
